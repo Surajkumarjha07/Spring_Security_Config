@@ -6,7 +6,6 @@ import com.springsecurity.app.Services.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.core.context.SecurityContext;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.*;
 
@@ -34,8 +33,12 @@ public class UserController {
         return ResponseEntity.ok("Error while creating the user!");
     }
 
-    @GetMapping("/get/{email}")
-    private ResponseEntity<?> getUser(@PathVariable String email) {
+    @GetMapping("/admin/get")
+    private ResponseEntity<?> getUser() {
+        Authentication auth = SecurityContextHolder.getContext().getAuthentication();
+
+        String email = auth.getName();
+
         User user = UserService.getUserByEmail(email);
 
         if (user == null) {
@@ -50,8 +53,6 @@ public class UserController {
         Authentication auth = SecurityContextHolder.getContext().getAuthentication();
 
         String email = auth.getName();
-
-        System.out.println("EMAIL:: " + email);
 
         User user = UserService.deleteUser(email);
 

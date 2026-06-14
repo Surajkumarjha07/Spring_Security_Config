@@ -26,7 +26,6 @@ public class JwtFilter extends OncePerRequestFilter {
 
     @Override
     protected boolean shouldNotFilter(HttpServletRequest request) {
-
         String path = request.getServletPath();
 
         return path.equals("/auth/login")
@@ -55,6 +54,8 @@ public class JwtFilter extends OncePerRequestFilter {
             String email = JwtService.extractEmail(token);
 
             UserDetails user = UserDetailsService.loadUserByUsername(email);
+
+            System.out.println("USER:: " + user.getAuthorities());
 
             UsernamePasswordAuthenticationToken auth =
                     new UsernamePasswordAuthenticationToken(

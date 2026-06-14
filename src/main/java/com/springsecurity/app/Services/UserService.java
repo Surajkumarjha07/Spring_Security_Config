@@ -25,6 +25,7 @@ public class UserService {
             user.setEmail(req.getEmail());
             user.setName(req.getName());
             user.setPassword(passwordEncoder.encode(req.getPassword()));
+            user.setRole(req.getRole());
 
             UserRepo.save(user);
 
